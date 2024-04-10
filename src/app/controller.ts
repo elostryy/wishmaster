@@ -1,5 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './service';
+import { Order } from '../types';
 
 @Controller()
 export class AppController {
@@ -10,5 +11,10 @@ export class AppController {
   @Get('/health')
   getHealth(): number {
     return this.appService.getHealth();
+  }
+
+  @Get('/orders')
+  getOrders(): Array<Order> {
+    return this.appService.getOrders();
   }
 }
