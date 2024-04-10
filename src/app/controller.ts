@@ -1,6 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { AppService } from './service';
-import { Order } from '../types';
+import { Order, Product } from '../types';
 
 @Controller()
 export class AppController {
@@ -16,5 +16,15 @@ export class AppController {
   @Get('/orders')
   getOrders(): Array<Order> {
     return this.appService.getOrders();
+  }
+
+  @Get('/products')
+  getProducts(): Array<Product> {
+    return this.appService.getProducts();
+  }
+
+  @Get('/products/:ID')
+  getProduct(@Param('ID') ID: string): Product {
+    return this.appService.getProduct(ID);
   }
 }

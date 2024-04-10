@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { Order, OrderStatus } from '../types';
+import { Order, Product } from '../types';
+import { mockedOrders, mockedProducts } from './mocks';
 
 @Injectable()
 export class AppService {
@@ -8,14 +9,22 @@ export class AppService {
   }
 
   getOrders(): Array<Order> {
-    return [
-      {
-        deliveryLocation: 'Munich',
-        status: OrderStatus.CREATED,
-        price: 20,
-        products: ['pruduct'],
-        userId: '1263',
-      }
-    ];
+    return mockedOrders;
+  }
+
+  getProducts(): Array<Product> {
+    return mockedProducts;
+  }
+
+  getProduct(pruductId: string): Product {
+    const products = this.getProducts();
+
+    const currentProduct = products.find(product => product.id === pruductId);
+
+    if (currentProduct === undefined) {
+      throw new Error('Product not found');
+    }
+
+    return currentProduct;
   }
 }
