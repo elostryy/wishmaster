@@ -23,8 +23,8 @@ export class AppController {
     return this.appService.getProducts();
   }
 
-  @Get('/products/:ID')
-  getProduct(@Param('ID') ID: string): Product {
-    return this.appService.getProduct(ID);
+  @Get('/products/:id')
+  getProduct(@Param('id') id: string): Product {
+    return this.appService.getProduct(id);
   }
 }
