@@ -14,7 +14,7 @@ export class AppController {
   }
 
   @Get('/orders')
-  getOrders(): Array<Order> {
+  async getOrders(): Promise<Order[]> {
     return this.appService.getOrders();
   }
 

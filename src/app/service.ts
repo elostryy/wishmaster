@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Order, Product } from '../types';
-import { mockedOrders } from './mocks';
 import { ProductModel } from '../models/productSchema';
+import { OrderModel } from '../models/orderSchema';
 
 @Injectable()
 export class AppService {
@@ -9,8 +9,15 @@ export class AppService {
     return 200;
   }
 
-  getOrders(): Array<Order> {
-    return mockedOrders;
+  async getOrders(): Promise<Order[]> {
+    try {
+      const orders = await OrderModel.find({}).lean();
+
+      return orders as Order[];
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
   }
 
   async getProducts(): Promise<Product[]> {
