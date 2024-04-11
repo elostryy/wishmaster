@@ -29,7 +29,7 @@ export class AppController {
   }
 
   @Post('/products')
-  addProduct(@Body() createProductDto: Product): Product {
+  async addProduct(@Body() createProductDto: Product): Promise<Product> {
     return this.appService.addProduct(createProductDto);
   }
 }

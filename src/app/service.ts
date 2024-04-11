@@ -35,24 +35,23 @@ export class AppService {
     }
   }
 
-  addProduct(product: Product): Product {
-    const newProduct = new ProductModel({
-      id: product.id,
-      sku: product.sku,
-      title: product.title,
-      quantity: product.quantity,
-      imgUrl: product.imgUrl,
-      description: product.description,
-      price: product.price,
-      preOrder: product.preOrder,
-    });
-    
-    newProduct.save().then((response) => {
-      console.log(response.id + ' saved to product collection.');
-    }).catch((err) => {
-      console.error(err);
-    });
+  async addProduct(product: Product): Promise<Product> {
+    try {
+      const newProduct = new ProductModel({
+        id: product.id,
+        sku: product.sku,
+        title: product.title,
+        quantity: product.quantity,
+        imgUrl: product.imgUrl,
+        description: product.description,
+        price: product.price,
+        preOrder: product.preOrder,
+      });
+      console.log(newProduct.id + ' saved to product collection.');
 
-    return product;
+      return newProduct;
+    } catch(err) {
+      throw err;
+    }
   }
 }
