@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body } from '@nestjs/common';
 import { AppService } from './service';
 import { Order, Product } from '../types';
 
@@ -26,5 +26,10 @@ export class AppController {
   @Get('/products/:id')
   getProduct(@Param('id') id: string): Product {
     return this.appService.getProduct(id);
+  }
+
+  @Post('/products')
+  addProduct(@Body() createProductDto: Product): Product {
+    return this.appService.addProduct(createProductDto);
   }
 }
