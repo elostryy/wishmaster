@@ -19,12 +19,12 @@ export class AppController {
   }
 
   @Get('/products')
-  getProducts(): Array<Product> {
+  async getProducts(): Promise<Product[]> {
     return this.appService.getProducts();
   }
 
   @Get('/products/:id')
-  getProduct(@Param('id') id: string): Product {
+  async getProduct(@Param('id') id: string): Promise<Product> {
     return this.appService.getProduct(id);
   }
 

@@ -1,18 +1,7 @@
 import mongoose from 'mongoose';
 import { Product } from 'types';
-// import { UserType } from 'types';
 
 const { Schema, model } = mongoose;
-
-const userSchema = new Schema({
-  id: String,
-  username: String,
-  type: String,
-  moneySpent: Number,
-  imgUrl: String,
-});
-
-export const User = model('User', userSchema);
 
 const productSchema = new Schema<Product>({
   id: String,

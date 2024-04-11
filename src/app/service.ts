@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Order, Product } from '../types';
 import { mockedOrders } from './mocks';
-import { ProductModel } from './models';
+import { ProductModel } from '../models/productSchema';
 
 @Injectable()
 export class AppService {
@@ -13,40 +13,29 @@ export class AppService {
     return mockedOrders;
   }
 
-  // getProducts(): Array<Product> {
-  //   ProductModel.find({}).then(products => {
-  //     console.log('Найденные продукты:', products);
-  //     return products;
-  //   }).catch(err => {
-  //     console.error('Произошла ошибка:', err);
-  //     return err;
-  //   });
-  // }
-
   async getProducts(): Promise<Product[]> {
     try {
       const products = await ProductModel.find({}).lean();
+
       return products as Product[];
     } catch (err) {
-      console.error('Произошла ошибка:', err);
+      console.error('Error:', err);
       throw err;
     }
   }  
 
-  getProduct(pruductId: string): Product {
-    const products = this.getProducts();
+  async getProduct(pruductId: string): Promise<Product> {
+    try {
+      const product = await ProductModel.find({id: pruductId}).lean();
 
-    const currentProduct = products.find(product => product.id === pruductId);
-
-    if (currentProduct === undefined) {
-      throw new Error('Product not found');
+      return product as unknown as Product;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
     }
-
-    return currentProduct;
   }
 
   addProduct(product: Product): Product {
-    console.log(product);
     const newProduct = new ProductModel({
       id: product.id,
       sku: product.sku,
@@ -59,10 +48,11 @@ export class AppService {
     });
     
     newProduct.save().then((response) => {
-      console.log(response + ' saved to users collection.');
+      console.log(response.id + ' saved to product collection.');
     }).catch((err) => {
       console.error(err);
     });
+
     return product;
   }
 }
