@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Order, Product } from '../types';
-import { mockedOrders, mockedProducts } from './mocks';
+import { mockedOrders } from './mocks';
 import { ProductModel } from './models';
 
 @Injectable()
@@ -13,9 +13,25 @@ export class AppService {
     return mockedOrders;
   }
 
-  getProducts(): Array<Product> {
-    return mockedProducts;
-  }
+  // getProducts(): Array<Product> {
+  //   ProductModel.find({}).then(products => {
+  //     console.log('Найденные продукты:', products);
+  //     return products;
+  //   }).catch(err => {
+  //     console.error('Произошла ошибка:', err);
+  //     return err;
+  //   });
+  // }
+
+  async getProducts(): Promise<Product[]> {
+    try {
+      const products = await ProductModel.find({}).lean();
+      return products as Product[];
+    } catch (err) {
+      console.error('Произошла ошибка:', err);
+      throw err;
+    }
+  }  
 
   getProduct(pruductId: string): Product {
     const products = this.getProducts();

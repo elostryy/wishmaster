@@ -1,19 +1,20 @@
 import mongoose from 'mongoose';
-import { UserType } from 'types';
+import { Product } from 'types';
+// import { UserType } from 'types';
 
 const { Schema, model } = mongoose;
 
 const userSchema = new Schema({
   id: String,
   username: String,
-  type: UserType,
+  type: String,
   moneySpent: Number,
   imgUrl: String,
 });
 
 export const User = model('User', userSchema);
 
-const productSchema = new Schema({
+const productSchema = new Schema<Product>({
   id: String,
   sku: String,
   title: String,
@@ -24,4 +25,4 @@ const productSchema = new Schema({
   preOrder: Boolean,
 });
   
-export const ProductModel = model('ProductModel', productSchema);
+export const ProductModel = model<Product>('ProductModel', productSchema);
