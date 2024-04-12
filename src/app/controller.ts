@@ -1,4 +1,5 @@
-import { Controller, Get, Param, Post, Body } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, Res } from '@nestjs/common';
+import { Response } from 'express';
 import { AppService } from './service';
 import { Order, Product, User } from '../types';
 
@@ -39,8 +40,17 @@ export class AppController {
   }
 
   @Get('/products/image/:id')
-  async getProductImage(@Param('id') id: string): Promise<string> {
-    return this.appService.getProductImage(id);
+  async getProductImage(@Param('id') id: string, @Res() res: Response): Promise<void> {
+    try {
+      const imageBuffer = await this.appService.getProductImage(id);
+
+      res.setHeader('Content-Type', 'image/jpeg');
+
+      res.send(imageBuffer);
+    } catch(error) {
+      console.error('Failed to retrieve the image:', error);
+      res.status(404).send('Image not found');
+    }
   }
 
 

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const downloadImageAsBinary = async function(url: string): Promise<string> {
+export const downloadImageAsBinary = async function(url: string): Promise<Buffer> {
   try {
     const response = await axios({
       method: 'GET',
@@ -12,7 +12,7 @@ export const downloadImageAsBinary = async function(url: string): Promise<string
   
     console.log('Picture converted to bimary.');
 
-    return imageBuffer.toString('base64');
+    return imageBuffer;
   } catch (error) {
     console.error('Error during picture convertation process:', error);
 

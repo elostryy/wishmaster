@@ -24,7 +24,7 @@ export class AppService {
 
   async getOrder(orderId: string): Promise<Order> {
     try {
-      const orders = await OrderModel.find({orderId: orderId}).lean();
+      const orders = await OrderModel.findOne({orderId: orderId}).lean();
 
       return orders as unknown as Order;
     } catch (err) {
@@ -64,7 +64,7 @@ export class AppService {
 
   async getProduct(pruductId: string): Promise<Product> {
     try {
-      const product = await ProductModel.find({id: pruductId}).lean();
+      const product = await ProductModel.findOne({id: pruductId}).lean();
 
       return product as unknown as Product;
     } catch (err) {
@@ -93,7 +93,7 @@ export class AppService {
     }
   }
 
-  async getProductImage(id: string): Promise<string> {
+  async getProductImage(id: string): Promise<Buffer> {
     try {
       const product = await ProductModel.findOne({id: id}).lean();
       
