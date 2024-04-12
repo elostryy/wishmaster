@@ -24,7 +24,7 @@ export class AppService {
 
   async getOrder(orderId: string): Promise<Order> {
     try {
-      const orders = await OrderModel.findOne({orderId: orderId}).lean();
+      const orders = await OrderModel.findOne({ orderId: orderId }).lean();
 
       return orders as unknown as Order;
     } catch (err) {
@@ -35,18 +35,18 @@ export class AppService {
 
   async addOrder(order: Order): Promise<Order> {
     try {
-      const newOrder = new OrderModel({
+      const newOrder = await new OrderModel({
         deliveryLocation: order.deliveryLocation,
         status: order.status,
         price: order.price,
         products: order.products,
         userId: order.userId,
         orderId: order.orderId,
-      });
+      }).save();
       console.log(newOrder.orderId + ' saved to product collection.');
 
       return newOrder;
-    } catch(err) {
+    } catch (err) {
       throw err;
     }
   }
@@ -60,11 +60,11 @@ export class AppService {
       console.error('Error:', err);
       throw err;
     }
-  }  
+  }
 
   async getProduct(pruductId: string): Promise<Product> {
     try {
-      const product = await ProductModel.findOne({id: pruductId}).lean();
+      const product = await ProductModel.findOne({ id: pruductId }).lean();
 
       return product as unknown as Product;
     } catch (err) {
@@ -75,7 +75,7 @@ export class AppService {
 
   async addProduct(product: Product): Promise<Product> {
     try {
-      const newProduct = new ProductModel({
+      const newProduct = await new ProductModel({
         id: product.id,
         sku: product.sku,
         title: product.title,
@@ -84,19 +84,19 @@ export class AppService {
         description: product.description,
         price: product.price,
         preOrder: product.preOrder,
-      });
+      }).save();
       console.log(newProduct.id + ' saved to product collection.');
 
       return newProduct;
-    } catch(err) {
+    } catch (err) {
       throw err;
     }
   }
 
   async getProductImage(id: string): Promise<Buffer> {
     try {
-      const product = await ProductModel.findOne({id: id}).lean();
-      
+      const product = await ProductModel.findOne({ id: id }).lean();
+
       if (product !== null) {
         return await downloadImageAsBinary(product.imgUrl);
       } else {
