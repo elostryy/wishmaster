@@ -7,6 +7,7 @@ export const mockedOrders: Array<Order> = [
     price: 20,
     products: ['123'],
     userId: '1263',
+    orderId: '1263',
   },
   {
     deliveryLocation: 'Munich',
@@ -14,6 +15,7 @@ export const mockedOrders: Array<Order> = [
     price: 35,
     products: ['124'],
     userId: '1264',
+    orderId: '1264',
   }
 ];
 

@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Order, Product } from '../types';
+import { Order, Product, User } from '../types';
 import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
+import { UserModel } from '../models/userSchema';
+import { downloadImageAsBinary } from '../helpers/downloadImageAsBinary';
 
 @Injectable()
 export class AppService {
@@ -16,6 +18,35 @@ export class AppService {
       return orders as Order[];
     } catch (err) {
       console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getOrder(orderId: string): Promise<Order> {
+    try {
+      const orders = await OrderModel.find({orderId: orderId}).lean();
+
+      return orders as unknown as Order;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async addOrder(order: Order): Promise<Order> {
+    try {
+      const newOrder = new OrderModel({
+        deliveryLocation: order.deliveryLocation,
+        status: order.status,
+        price: order.price,
+        products: order.products,
+        userId: order.userId,
+        orderId: order.orderId,
+      });
+      console.log(newOrder.orderId + ' saved to product collection.');
+
+      return newOrder;
+    } catch(err) {
       throw err;
     }
   }
@@ -58,6 +89,32 @@ export class AppService {
 
       return newProduct;
     } catch(err) {
+      throw err;
+    }
+  }
+
+  async getProductImage(id: string): Promise<string> {
+    try {
+      const product = await ProductModel.findOne({id: id}).lean();
+      
+      if (product !== null) {
+        return await downloadImageAsBinary(product.imgUrl);
+      } else {
+        throw new Error('Product cannot be null');
+      }
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getUsers(): Promise<User[]> {
+    try {
+      const users = await UserModel.find({}).lean();
+
+      return users as User[];
+    } catch (err) {
+      console.error('Error:', err);
       throw err;
     }
   }

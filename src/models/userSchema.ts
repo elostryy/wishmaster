@@ -10,4 +10,4 @@ const userSchema = new Schema({
   imgUrl: String,
 });
 
-export const User = model('User', userSchema);
+export const UserModel = model('UserModel', userSchema);

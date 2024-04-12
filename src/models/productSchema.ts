@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Product } from 'types';
+import { Product } from '../types';
 
 const { Schema, model } = mongoose;
 

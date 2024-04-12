@@ -1,14 +1,15 @@
 import mongoose from 'mongoose';
-import { Order, OrderStatus } from 'types';
+import { Order } from '../types';
 
 const { Schema, model } = mongoose;
 
 const orderSchema = new Schema<Order>({
   deliveryLocation: String,
-  status: OrderStatus,
+  status: String,
   price: Number,
   products: Array,
   userId: String,
+  orderId: String,
 });
-  
+
 export const OrderModel = model<Order>('OrderModel', orderSchema);

@@ -43,6 +43,7 @@
     "@nestjs/common": "^9.4.0",
     "@nestjs/core": "^9.4.0",
     "@nestjs/platform-express": "^9.4.0",
+    "axios": "^1.6.8",
     "cross-env": "^7.0.3",
     "dotenv": "^16.0.3",
     "helmet": "^6.1.5",

@@ -35,4 +35,5 @@ export interface Order {
   price: number;
   products: string[]; // product SKUs
   userId: string;
+  orderId: string;
 }
