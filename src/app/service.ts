@@ -4,6 +4,7 @@ import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
 import { UserModel } from '../models/userSchema';
 import { downloadImageAsBinary } from '../helpers/downloadImageAsBinary';
+import { resizeImage } from '../helpers/resizeImage';
 
 @Injectable()
 export class AppService {
@@ -98,7 +99,9 @@ export class AppService {
       const product = await ProductModel.findOne({ id: id }).lean();
 
       if (product !== null) {
-        return await downloadImageAsBinary(product.imgUrl);
+        const productImage = await downloadImageAsBinary(product.imgUrl);
+
+        return await resizeImage(180, 180, productImage);
       } else {
         throw new Error('Product cannot be null');
       }
