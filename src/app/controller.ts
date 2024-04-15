@@ -39,7 +39,7 @@ export class AppController {
     return this.appService.getProduct(id);
   }
 
-  @Get('/products/image/:id')
+  @Get('/products/:id/image')
   async getProductImage(@Param('id') id: string, @Res() res: Response): Promise<void> {
     try {
       const imageBuffer = await this.appService.getProductImage(id);
@@ -53,7 +53,6 @@ export class AppController {
     }
   }
 
-
   @Post('/products')
   async addProduct(@Body() createProductDto: Product): Promise<Product> {
     return this.appService.addProduct(createProductDto);
@@ -62,5 +61,10 @@ export class AppController {
   @Get('/users')
   async getusers(): Promise<User[]> {
     return this.appService.getUsers();
+  }
+
+  @Get('/users/:id')
+  async getUser(@Param('id') id: string): Promise<User> {
+    return this.appService.getUser(id);
   }
 }

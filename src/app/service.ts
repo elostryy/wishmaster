@@ -121,4 +121,15 @@ export class AppService {
       throw err;
     }
   }
+
+  async getUser(id: string): Promise<User> {
+    try {
+      const user = await UserModel.findOne({ id: id }).lean();
+
+      return user as User;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
 }
