@@ -1,14 +1,10 @@
-import axios from 'axios';
-
 export const downloadImageAsBinary = async function(url: string): Promise<Buffer> {
   try {
-    const response = await axios({
-      method: 'GET',
-      url: url,
-      responseType: 'arraybuffer'
-    });
+    const response = await fetch(url);
+
+    const buffer = await response.arrayBuffer();
   
-    const imageBuffer = Buffer.from(response.data, 'binary');
+    const imageBuffer = Buffer.from(buffer);
   
     console.log('Picture converted to bimary.');
 
