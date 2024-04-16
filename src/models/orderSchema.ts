@@ -8,8 +8,6 @@ const orderSchema = new Schema<Order>({
   status: String,
   price: Number,
   products: Array,
-  userId: String,
-  orderId: String,
 });
 
 export const OrderModel = model<Order>('OrderModel', orderSchema);

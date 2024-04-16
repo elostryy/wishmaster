@@ -4,7 +4,6 @@ import { Product } from '../types';
 const { Schema, model } = mongoose;
 
 const productSchema = new Schema<Product>({
-  id: String,
   sku: String,
   title: String,
   quantity: Number,

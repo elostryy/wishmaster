@@ -25,7 +25,7 @@ export class AppService {
 
   async getOrder(orderId: string): Promise<Order> {
     try {
-      const orders = await OrderModel.findOne({ orderId: orderId }).lean();
+      const orders = await OrderModel.findOne({ _id: orderId }).lean();
 
       return orders as unknown as Order;
     } catch (err) {
@@ -41,8 +41,6 @@ export class AppService {
         status: order.status,
         price: order.price,
         products: order.products,
-        userId: order.userId,
-        orderId: order.orderId,
       }).save();
       console.log(newOrder.orderId + ' saved to product collection.');
 
@@ -65,7 +63,7 @@ export class AppService {
 
   async getProduct(pruductId: string): Promise<Product> {
     try {
-      const product = await ProductModel.findOne({ id: pruductId }).lean();
+      const product = await ProductModel.findOne({ _id: pruductId }).lean();
 
       return product as unknown as Product;
     } catch (err) {
@@ -77,7 +75,6 @@ export class AppService {
   async addProduct(product: Product): Promise<Product> {
     try {
       const newProduct = await new ProductModel({
-        id: product.id,
         sku: product.sku,
         title: product.title,
         quantity: product.quantity,
@@ -96,7 +93,7 @@ export class AppService {
 
   async getProductImage(id: string): Promise<Buffer> {
     try {
-      const product = await ProductModel.findOne({ id: id }).lean();
+      const product = await ProductModel.findOne({ _id: id }).lean();
 
       if (product !== null) {
         const productImage = await downloadImageAsBinary(product.imgUrl);
@@ -124,7 +121,7 @@ export class AppService {
 
   async getUser(id: string): Promise<User> {
     try {
-      const user = await UserModel.findOne({ id: id }).lean();
+      const user = await UserModel.findOne({ _id: id }).lean();
 
       return user as User;
     } catch (err) {
