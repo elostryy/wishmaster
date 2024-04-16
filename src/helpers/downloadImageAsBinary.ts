@@ -1,37 +1,30 @@
 import https from 'https';
-import { PassThrough } from 'stream';
-import { pipeline } from 'stream/promises';
 
-// Явное указание, что функция возвращает Promise<Buffer>
-export const downloadImageAsBinary = async function(url: string): Promise<Buffer> {
+export const downloadImageAsBinary = function(url: string): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const req = https.get(url, (res) => {
-      if (res.statusCode === undefined ||res.statusCode < 200 || res.statusCode >= 300) {
-        return reject(new Error('statusCode=' + res.statusCode));
+    https.get(url, (response) => {
+      if (response.statusCode === undefined || response.statusCode < 200 || response.statusCode >= 300) {
+        return reject(new Error('Failed to load page, status code: ' + response.statusCode));
       }
 
-      const data: Buffer[] = [];
-      const passThrough = new PassThrough();
-
-      passThrough.on('data', (chunk) => data.push(chunk as Buffer));
-      passThrough.on('end', () => {
-        resolve(Buffer.concat(data));
-        console.log('Picture converted to binary.');
+      const chunks: Buffer[] = [];
+      response.on('data', (chunk) => {
+        chunks.push(chunk);
       });
 
-      pipeline(res, passThrough)
-        .then(() => console.log('Pipeline succeeded'))
-        .catch((error) => {
-          console.error('Error during picture conversion process:', error);
-          reject(new Error('Failed to download or convert the image'));
-        });
+      response.on('end', () => {
+        try {
+          const buffer = Buffer.concat(chunks);
+          console.log('Picture converted to binary.');
+          resolve(buffer);
+        } catch (e) {
+          reject(e);
+        }
+      });
+    }).on('error', (err) => {
+      console.error('Error during picture download process:', err);
+      reject(new Error('Failed to download or convert the image'));
     });
-
-    req.on('error', (error) => {
-      console.error('Request Error:', error);
-      reject(error);
-    });
-
-    req.end();
   });
 };
+
