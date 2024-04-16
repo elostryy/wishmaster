@@ -46,6 +46,7 @@ export class AppService {
 
       return newOrder;
     } catch (err) {
+      console.error('Error:', err);
       throw err;
     }
   }
@@ -87,6 +88,7 @@ export class AppService {
 
       return newProduct;
     } catch (err) {
+      console.error('Error:', err);
       throw err;
     }
   }
