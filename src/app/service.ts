@@ -14,9 +14,9 @@ export class AppService {
 
   async getOrders(): Promise<Order[]> {
     try {
-      const orders = await OrderModel.find({}).lean();
+      const orders: Order[] = await OrderModel.find({}).lean();
 
-      return orders as Order[];
+      return orders;
     } catch (err) {
       console.error('Error:', err);
       throw err;
@@ -25,9 +25,12 @@ export class AppService {
 
   async getOrder(orderId: string): Promise<Order> {
     try {
-      const order = await OrderModel.findOne({ _id: orderId }).lean();
+      const order: Order | null = await OrderModel.findOne({ _id: orderId }).lean();
+      if (!order) {
+        throw new Error('Order not found!');
+      }
 
-      return order as Order;
+      return order;
     } catch (err) {
       console.error('Error:', err);
       throw err;
@@ -53,9 +56,9 @@ export class AppService {
 
   async getProducts(): Promise<Product[]> {
     try {
-      const products = await ProductModel.find({}).lean();
+      const products: Product[] = await ProductModel.find({}).lean();
 
-      return products as Product[];
+      return products;
     } catch (err) {
       console.error('Error:', err);
       throw err;
@@ -64,9 +67,12 @@ export class AppService {
 
   async getProduct(pruductId: string): Promise<Product> {
     try {
-      const product = await ProductModel.findOne({ _id: pruductId }).lean();
+      const product: Product | null = await ProductModel.findOne({ _id: pruductId }).lean();
+      if (!product) {
+        throw new Error('Product not found!');
+      }
 
-      return product as Product;
+      return product;
     } catch (err) {
       console.error('Error:', err);
       throw err;
@@ -112,9 +118,9 @@ export class AppService {
 
   async getUsers(): Promise<User[]> {
     try {
-      const users = await UserModel.find({}).lean();
+      const users: User[] = await UserModel.find({}).lean();
 
-      return users as User[];
+      return users;
     } catch (err) {
       console.error('Error:', err);
       throw err;
@@ -123,9 +129,12 @@ export class AppService {
 
   async getUser(id: string): Promise<User> {
     try {
-      const user = await UserModel.findOne({ _id: id }).lean();
+      const user: User | null = await UserModel.findOne({ _id: id }).lean();
+      if (!user) {
+        throw new Error('User not found');
+      }
 
-      return user as User;
+      return user;
     } catch (err) {
       console.error('Error:', err);
       throw err;
