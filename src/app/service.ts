@@ -101,15 +101,17 @@ export class AppService {
 
   async getProductImage(id: string): Promise<Buffer> {
     try {
+      const imageWidth = 180;
+      const imageHeight = 180;
       const product = await ProductModel.findOne({ _id: id }).lean();
 
-      if (product !== null) {
-        const productImage = await downloadImageAsBinary(product.imgUrl);
-
-        return await resizeImage(180, 180, productImage);
-      } else {
-        throw new Error('Product cannot be null');
+      if (!product) {
+        throw new Error('Product not found');
       }
+      const productImage = await downloadImageAsBinary(product.imgUrl);
+      const resizedImage = await resizeImage(imageWidth, imageHeight, productImage);
+
+      return resizedImage;
     } catch (err) {
       console.error('Error:', err);
       throw err;
