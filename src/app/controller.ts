@@ -67,4 +67,9 @@ export class AppController {
   async getUser(@Param('id') id: string): Promise<User> {
     return this.appService.getUser(id);
   }
+
+  @Post('/users')
+  async addUser(@Body() createUserDto: User): Promise<User> {
+    return this.appService.addUser(createUserDto);
+  }
 }

@@ -22,6 +22,7 @@ export interface Product {
 
 export interface User {
   username: string;
+  password: string;
   type: UserType;
   moneySpent: number;
   imgUrl: string;

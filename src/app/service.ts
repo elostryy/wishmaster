@@ -6,6 +6,7 @@ import { UserModel } from '../models/userSchema';
 import { downloadImageAsBinaryStream } from '../helpers/downloadImageAsBinary';
 import { resizeImageStream } from '../helpers/resizeImage';
 import { Transform } from 'stream';
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class AppService {
@@ -140,6 +141,26 @@ export class AppService {
       return user;
     } catch (err) {
       console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async addUser(user: User): Promise<User> {
+    try {
+      const hashedPassword = await bcrypt.hash(user.password, 10);
+  
+      const newUser = await new UserModel({
+        username: user.username,
+        password: hashedPassword,
+        type: user.type,
+        moneySpent: user.moneySpent,
+        imgUrl: user.imgUrl,
+      }).save();
+      console.log(newUser.id + ' saved to product collection.');
+
+      return newUser as User;
+    } catch (err) {
+      console.error('Error:', err); 
       throw err;
     }
   }
