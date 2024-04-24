@@ -42,12 +42,12 @@ export class AppController {
   @Get('/products/:id/image')
   async getProductImage(@Param('id') id: string, @Res() res: Response): Promise<void> {
     try {
-      const imageBuffer = await this.appService.getProductImage(id);
+      const imageStream = await this.appService.getProductImageStream(id);
 
       res.setHeader('Content-Type', 'image/jpeg');
 
-      res.send(imageBuffer);
-    } catch(error) {
+      imageStream.pipe(res);
+    } catch (error) {
       console.error('Failed to retrieve the image:', error);
       res.status(404).send('Image not found');
     }

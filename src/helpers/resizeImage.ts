@@ -1,10 +1,13 @@
-import Sharp from 'sharp';
+import sharp from 'sharp';
+import { PassThrough, Readable, Transform } from 'stream';
 
-export const resizeImage = function(width: number, height: number, img: Buffer): Promise<Buffer> {
-  const resizedImageToBuffer = Sharp(img)
-    .resize(width, height)
-    .jpeg({ quality: 80 })
-    .toBuffer();
+export const resizeImageStream = function (
+  width: number,
+  height: number,
+  imgSteam: Readable
+): Transform {
+  const passThrough = new PassThrough();
+  const resizeImagePipeline = sharp().resize(width, height).jpeg({ quality: 80 });
 
-  return resizedImageToBuffer;
+  return imgSteam.pipe(resizeImagePipeline).pipe(passThrough);
 };
