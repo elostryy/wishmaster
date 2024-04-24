@@ -35,3 +35,8 @@ export interface Order {
   products: string[]; // product SKUs
   orderId: string;
 }
+
+export interface Login {
+  username: string;
+  password: string;
+}

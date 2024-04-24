@@ -1,7 +1,7 @@
 import { Controller, Get, Param, Post, Body, Res } from '@nestjs/common';
 import { Response } from 'express';
 import { AppService } from './service';
-import { Order, Product, User } from '../types';
+import { Login, Order, Product, User } from '../types';
 
 @Controller()
 export class AppController {
@@ -71,5 +71,10 @@ export class AppController {
   @Post('/users')
   async addUser(@Body() createUserDto: User): Promise<User> {
     return this.appService.addUser(createUserDto);
+  }
+
+  @Post('/login')
+  async login(@Body() createLoginDto: Login): Promise<string> {
+    return this.appService.login(createLoginDto);
   }
 }
