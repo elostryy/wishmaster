@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, Res } from '@nestjs/common';
+import { Response } from 'express';
 import { AppService } from './service';
-import { Order } from '../types';
+import { Order, Product, User } from '../types';
 
 @Controller()
 export class AppController {
@@ -14,7 +15,56 @@ export class AppController {
   }
 
   @Get('/orders')
-  getOrders(): Array<Order> {
+  async getOrders(): Promise<Order[]> {
     return this.appService.getOrders();
+  }
+
+  @Get('/orders/:id')
+  async getOrder(@Param('id') id: string): Promise<Order> {
+    return this.appService.getOrder(id);
+  }
+
+  @Post('/orders')
+  async addOrder(@Body() createOrderDto: Order): Promise<Order> {
+    return this.appService.addOrder(createOrderDto);
+  }
+
+  @Get('/products')
+  async getProducts(): Promise<Product[]> {
+    return this.appService.getProducts();
+  }
+
+  @Get('/products/:id')
+  async getProduct(@Param('id') id: string): Promise<Product> {
+    return this.appService.getProduct(id);
+  }
+
+  @Get('/products/:id/image')
+  async getProductImage(@Param('id') id: string, @Res() res: Response): Promise<void> {
+    try {
+      const imageStream = await this.appService.getProductImageStream(id);
+
+      res.setHeader('Content-Type', 'image/jpeg');
+
+      imageStream.pipe(res);
+    } catch (error) {
+      console.error('Failed to retrieve the image:', error);
+      res.status(404).send('Image not found');
+    }
+  }
+
+  @Post('/products')
+  async addProduct(@Body() createProductDto: Product): Promise<Product> {
+    return this.appService.addProduct(createProductDto);
+  }
+
+  @Get('/users')
+  async getusers(): Promise<User[]> {
+    return this.appService.getUsers();
+  }
+
+  @Get('/users/:id')
+  async getUser(@Param('id') id: string): Promise<User> {
+    return this.appService.getUser(id);
   }
 }

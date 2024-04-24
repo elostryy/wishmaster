@@ -1,5 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { Order, OrderStatus } from '../types';
+import { Order, Product, User } from '../types';
+import { ProductModel } from '../models/productSchema';
+import { OrderModel } from '../models/orderSchema';
+import { UserModel } from '../models/userSchema';
+import { downloadImageAsBinaryStream } from '../helpers/downloadImageAsBinary';
+import { resizeImageStream } from '../helpers/resizeImage';
+import { Transform } from 'stream';
 
 @Injectable()
 export class AppService {
@@ -7,15 +13,134 @@ export class AppService {
     return 200;
   }
 
-  getOrders(): Array<Order> {
-    return [
-      {
-        deliveryLocation: 'Munich',
-        status: OrderStatus.CREATED,
-        price: 20,
-        products: ['pruduct'],
-        userId: '1263',
+  async getOrders(): Promise<Order[]> {
+    try {
+      const orders: Order[] = await OrderModel.find({}).lean();
+
+      return orders;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getOrder(orderId: string): Promise<Order> {
+    try {
+      const order: Order | null = await OrderModel.findOne({ _id: orderId }).lean();
+      if (!order) {
+        throw new Error('Order not found!');
       }
-    ];
+
+      return order;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async addOrder(order: Order): Promise<Order> {
+    try {
+      const newOrder = await new OrderModel({
+        deliveryLocation: order.deliveryLocation,
+        status: order.status,
+        price: order.price,
+        products: order.products,
+      }).save();
+      console.log(newOrder.orderId + ' saved to product collection.');
+
+      return newOrder;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getProducts(): Promise<Product[]> {
+    try {
+      const products: Product[] = await ProductModel.find({}).lean();
+
+      return products;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getProduct(pruductId: string): Promise<Product> {
+    try {
+      const product: Product | null = await ProductModel.findOne({ _id: pruductId }).lean();
+      if (!product) {
+        throw new Error('Product not found!');
+      }
+
+      return product;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async addProduct(product: Product): Promise<Product> {
+    try {
+      const newProduct = await new ProductModel({
+        sku: product.sku,
+        title: product.title,
+        quantity: product.quantity,
+        imgUrl: product.imgUrl,
+        description: product.description,
+        price: product.price,
+        preOrder: product.preOrder,
+      }).save();
+      console.log(newProduct.id + ' saved to product collection.');
+
+      return newProduct;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getProductImageStream(id: string): Promise<Transform> {
+    try {
+      const imageWidth = 180;
+      const imageHeight = 180;
+      const product = await ProductModel.findOne({ _id: id }).lean();
+
+      if (!product) {
+        throw new Error('Product not found');
+      }
+      const productImageStream = downloadImageAsBinaryStream(product.imgUrl);
+      const resizedImage = resizeImageStream(imageWidth, imageHeight, productImageStream);
+
+      return resizedImage;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getUsers(): Promise<User[]> {
+    try {
+      const users: User[] = await UserModel.find({}).lean();
+
+      return users;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async getUser(id: string): Promise<User> {
+    try {
+      const user: User | null = await UserModel.findOne({ _id: id }).lean();
+      if (!user) {
+        throw new Error('User not found');
+      }
+
+      return user;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
   }
 }
