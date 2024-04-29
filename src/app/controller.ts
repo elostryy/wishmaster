@@ -1,7 +1,10 @@
-import { Controller, Get, Param, Post, Body, Res } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, Res, SetMetadata, UseGuards } from '@nestjs/common';
 import { Response } from 'express';
 import { AppService } from './service';
 import { Login, Order, Product, User } from '../types';
+import { RolesGuard } from '../auth/jwt-auth.guard';
+
+export const Roles = (...roles: string[]) => SetMetadata('roles', roles);
 
 @Controller()
 export class AppController {
@@ -24,6 +27,8 @@ export class AppController {
     return this.appService.getOrder(id);
   }
 
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   @Post('/orders')
   async addOrder(@Body() createOrderDto: Order): Promise<Order> {
     return this.appService.addOrder(createOrderDto);

@@ -7,8 +7,7 @@ import { downloadImageAsBinaryStream } from '../helpers/downloadImageAsBinary';
 import { resizeImageStream } from '../helpers/resizeImage';
 import { Transform } from 'stream';
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-import { config } from '../config';
+import { generateToken } from '../auth/jwt-auth.service';
 
 @Injectable()
 export class AppService {
@@ -175,11 +174,7 @@ export class AppService {
         const passwordIsValid = await bcrypt.compare(login.password, user.password);
 
         if (passwordIsValid) {
-          const token = jwt.sign(
-            { username: user.username },
-            config.SECRET_KEY,
-            { expiresIn: '1h' }
-          );
+          const token = generateToken({ username: user.username, role: user.type });
 
           return token;
         } else {
