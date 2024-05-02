@@ -12,6 +12,6 @@ export function verifyToken(token: string): any {
 }
 
 export function generateToken(user: any): string {
-  const payload = { username: user.username, role: user.role };
+  const payload = { username: user.username, type: user.role };
   return jwt.sign(payload, SECRET_KEY, { expiresIn: '1h' });
 }

@@ -22,12 +22,11 @@ export class RolesGuard implements CanActivate {
 
     try {
       const user = verifyToken(token);
-      console.log(user);
-      if (user && requiredRoles.includes(user.role)) {
-        return true;
-      } else {
+      if (!user && !requiredRoles.includes(user.role)) {
         throw new ForbiddenException('Insufficient role');
       }
+      
+      return true;
     } catch (error) {
       throw new ForbiddenException('Invalid token or role');
     }
