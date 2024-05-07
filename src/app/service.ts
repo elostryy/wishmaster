@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Login, Order, Product, User } from '../types';
+import { FakeProduct, Login, Order, Product, User } from '../types';
 import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
 import { UserModel } from '../models/userSchema';
@@ -68,9 +68,9 @@ export class AppService {
     }
   }
 
-  async getFakeProducts(): Promise<Product[]> {
+  async getFakeProducts(): Promise<FakeProduct[]> {
     try {
-      let products: Product[] = [];
+      let products: FakeProduct[] = [];
       await fetch('https://dummyjson.com/products')
         .then((data => data.json()))
         .then(data => {
