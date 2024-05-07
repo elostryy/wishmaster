@@ -7,14 +7,14 @@ export class JwtSpecialRoleGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest();
     const authHeader = request.headers.authorization;
-    const token = authHeader?.split(' ')[1];
+    const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
       return true;
     }
 
     const user = verifyToken(token);
-    request.user = user; 
+    request.user = user;  // Добавляем данные пользователя в запрос
     return true;
   }
 }

@@ -45,10 +45,10 @@ export class AppController {
   @UseGuards(JwtSpecialRoleGuard)
   @Get('/products')
   async getProducts(@Req() req: Request, @GetUser() user: User): Promise<Product[]> {
-    if (user?.type === 'FBI') {
-      return this.appService.getFakeProducts();
+    console.log(user);
+    if (user && user.type === 'FBI') {
+      throw new Error('Bad role');
     }
-
     return this.appService.getProducts();
   }
 

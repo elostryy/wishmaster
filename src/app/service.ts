@@ -68,22 +68,6 @@ export class AppService {
     }
   }
 
-  async getFakeProducts(): Promise<Product[]> {
-    try {
-      let products: Product[] = [];
-      await fetch('https://dummyjson.com/products')
-        .then((data => data.json()))
-        .then(data => {
-          products = data.products;
-        });
-
-      return products;
-    } catch (err) {
-      console.error('Error:', err);
-      throw err;
-    }
-  }
-
   async getProduct(pruductId: string): Promise<Product> {
     try {
       const product: Product | null = await ProductModel.findOne({ _id: pruductId }).lean();
@@ -164,7 +148,7 @@ export class AppService {
 
   async addUser(user: User): Promise<User> {
     try {
-      const hashedPassword = await bcrypt.hash(user.password, 1000);
+      const hashedPassword = await bcrypt.hash(user.password, 10);
   
       const newUser = await new UserModel({
         username: user.username,
