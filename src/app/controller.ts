@@ -1,7 +1,18 @@
-import { Controller, Get, Param, Post, Body, Res } from '@nestjs/common';
-import { Response } from 'express';
+import { Controller, Get, Param, Post, Body, Res, Req, SetMetadata, UseGuards, createParamDecorator, ExecutionContext } from '@nestjs/common';
+import { Response, Request } from 'express';
 import { AppService } from './service';
-import { Order, Product, User } from '../types';
+import { Login, Order, Product, User } from '../types';
+import { RolesGuard } from '../auth/jwt-roles.guard';
+import { JwtSpecialRoleGuard } from '../auth/jwt-special-role.guard';
+
+export const Roles = (...roles: string[]) => SetMetadata('roles', roles);
+
+export const GetUser = createParamDecorator(
+  (data: unknown, ctx: ExecutionContext) => {
+    const request = ctx.switchToHttp().getRequest();
+    return request.user;
+  }
+);
 
 @Controller()
 export class AppController {
@@ -24,13 +35,20 @@ export class AppController {
     return this.appService.getOrder(id);
   }
 
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   @Post('/orders')
   async addOrder(@Body() createOrderDto: Order): Promise<Order> {
     return this.appService.addOrder(createOrderDto);
   }
 
+  @UseGuards(JwtSpecialRoleGuard)
   @Get('/products')
-  async getProducts(): Promise<Product[]> {
+  async getProducts(@Req() req: Request, @GetUser() user: User): Promise<Product[]> {
+    console.log(user);
+    if (user && user.type === 'FBI') {
+      throw new Error('Bad role');
+    }
     return this.appService.getProducts();
   }
 
@@ -53,6 +71,8 @@ export class AppController {
     }
   }
 
+  @UseGuards(RolesGuard)
+  @Roles('admin')
   @Post('/products')
   async addProduct(@Body() createProductDto: Product): Promise<Product> {
     return this.appService.addProduct(createProductDto);
@@ -66,5 +86,15 @@ export class AppController {
   @Get('/users/:id')
   async getUser(@Param('id') id: string): Promise<User> {
     return this.appService.getUser(id);
+  }
+
+  @Post('/users')
+  async addUser(@Body() createUserDto: User): Promise<User> {
+    return this.appService.addUser(createUserDto);
+  }
+
+  @Post('/login')
+  async login(@Body() createLoginDto: Login): Promise<string> {
+    return this.appService.login(createLoginDto);
   }
 }

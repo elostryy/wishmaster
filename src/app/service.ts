@@ -1,11 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { Order, Product, User } from '../types';
+import { Login, Order, Product, User } from '../types';
 import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
 import { UserModel } from '../models/userSchema';
 import { downloadImageAsBinaryStream } from '../helpers/downloadImageAsBinary';
 import { resizeImageStream } from '../helpers/resizeImage';
 import { Transform } from 'stream';
+import bcrypt from 'bcrypt';
+import { generateToken } from '../auth/jwt-auth.service';
 
 @Injectable()
 export class AppService {
@@ -140,6 +142,49 @@ export class AppService {
       return user;
     } catch (err) {
       console.error('Error:', err);
+      throw err;
+    }
+  }
+
+  async addUser(user: User): Promise<User> {
+    try {
+      const hashedPassword = await bcrypt.hash(user.password, 10);
+  
+      const newUser = await new UserModel({
+        username: user.username,
+        password: hashedPassword,
+        type: user.type,
+        moneySpent: user.moneySpent,
+        imgUrl: user.imgUrl,
+      }).save();
+      console.log(newUser.id + ' saved to user collection.');
+
+      return newUser as User;
+    } catch (err) {
+      console.error('Error:', err); 
+      throw err;
+    }
+  }
+
+  async login(login: Login): Promise<string> {
+    try {
+      const user: User | null = await UserModel.findOne({ username: login.username }).lean();
+      
+      if (user) {
+        const passwordIsValid = await bcrypt.compare(login.password, user.password);
+
+        if (passwordIsValid) {
+          const token = generateToken({ username: user.username, role: user.type });
+
+          return token;
+        } else {
+          throw new Error('Password incorrect'); 
+        }
+      } else {
+        throw new Error('User not found'); 
+      }
+    } catch (err) {
+      console.error('Error:', err); 
       throw err;
     }
   }
