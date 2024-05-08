@@ -52,8 +52,13 @@ export class AppController {
     return this.appService.getProducts();
   }
 
+  @UseGuards(JwtSpecialRoleGuard)
   @Get('/products/:id')
-  async getProduct(@Param('id') id: string): Promise<Product> {
+  async getProduct(@Req() req: Request, @GetUser() user: User, @Param('id') id: string): Promise<Product | FakeProduct> {
+    if (user?.type === 'FBI') {
+      return this.appService.getFakeProduct(id);
+    }
+
     return this.appService.getProduct(id);
   }
 

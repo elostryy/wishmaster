@@ -98,6 +98,35 @@ export class AppService {
     }
   }
 
+  async getFakeProduct(pruductId: string): Promise<FakeProduct> {
+    try {
+      let product: FakeProduct = {
+        id: 0,
+        title: '',
+        description: '',
+        discountPercentage: 0,
+        rating: 0,
+        stock: 0,
+        brand: '',
+        category: '',
+        thumbnail: '',
+        price: 0,
+        images: []
+      };
+
+      await fetch(`https://dummyjson.com/products/${pruductId}`)
+        .then((data => data.json()))
+        .then(data => {
+          product = data;
+        });
+
+      return product;
+    } catch (err) {
+      console.error('Error:', err);
+      throw err;
+    }
+  }
+
   async addProduct(product: Product): Promise<Product> {
     try {
       const newProduct = await new ProductModel({
