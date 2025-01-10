@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { FakeProduct, Login, Order, Product, User } from '../types';
+import { Login, Order, Product, User } from '../types';
 import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
 import { UserModel } from '../models/userSchema';
@@ -60,22 +60,6 @@ export class AppService {
   async getProducts(): Promise<Product[]> {
     try {
       const products: Product[] = await ProductModel.find({}).lean();
-
-      return products;
-    } catch (err) {
-      console.error('Error:', err);
-      throw err;
-    }
-  }
-
-  async getFakeProducts(): Promise<FakeProduct[]> {
-    try {
-      let products: FakeProduct[] = [];
-      await fetch('https://dummyjson.com/products')
-        .then((data => data.json()))
-        .then(data => {
-          products = data.products;
-        });
 
       return products;
     } catch (err) {
@@ -164,7 +148,7 @@ export class AppService {
 
   async addUser(user: User): Promise<User> {
     try {
-      const hashedPassword = await bcrypt.hash(user.password, 1000);
+      const hashedPassword = await bcrypt.hash(user.password, 10);
   
       const newUser = await new UserModel({
         username: user.username,

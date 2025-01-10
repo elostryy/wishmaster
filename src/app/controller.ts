@@ -1,7 +1,7 @@
 import { Controller, Get, Param, Post, Body, Res, Req, SetMetadata, UseGuards, createParamDecorator, ExecutionContext } from '@nestjs/common';
 import { Response, Request } from 'express';
 import { AppService } from './service';
-import { Login, Order, Product, User, FakeProduct } from '../types';
+import { Login, Order, Product, User } from '../types';
 import { RolesGuard } from '../auth/jwt-roles.guard';
 import { JwtSpecialRoleGuard } from '../auth/jwt-special-role.guard';
 
@@ -44,11 +44,11 @@ export class AppController {
 
   @UseGuards(JwtSpecialRoleGuard)
   @Get('/products')
-  async getProducts(@Req() req: Request, @GetUser() user: User): Promise<Product[] | FakeProduct[]> {
-    if (user?.type === 'FBI') {
-      return this.appService.getFakeProducts();
+  async getProducts(@Req() req: Request, @GetUser() user: User): Promise<Product[]> {
+    console.log(user);
+    if (user && user.type === 'FBI') {
+      throw new Error('Bad role');
     }
-
     return this.appService.getProducts();
   }
 
