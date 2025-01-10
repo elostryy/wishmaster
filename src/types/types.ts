@@ -22,7 +22,6 @@ export interface Product {
 
 export interface User {
   username: string;
-  password: string;
   type: UserType;
   moneySpent: number;
   imgUrl: string;
@@ -34,9 +33,4 @@ export interface Order {
   price: number;
   products: string[]; // product SKUs
   orderId: string;
-}
-
-export interface Login {
-  username: string;
-  password: string;
 }
