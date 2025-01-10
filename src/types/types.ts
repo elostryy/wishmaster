@@ -11,6 +11,7 @@ export enum OrderStatus {
 }
 
 export interface Product {
+  id: string;
   sku: string;
   title: string;
   quantity: number;
@@ -21,6 +22,7 @@ export interface Product {
 }
 
 export interface User {
+  id: string;
   username: string;
   type: UserType;
   moneySpent: number;
@@ -32,5 +34,5 @@ export interface Order {
   status: OrderStatus;
   price: number;
   products: string[]; // product SKUs
-  orderId: string;
+  userId: string;
 }
