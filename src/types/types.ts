@@ -20,20 +20,6 @@ export interface Product {
   preOrder: boolean;
 }
 
-export interface FakeProduct {
-  id: number;
-  title: string;
-  description: string;
-  discountPercentage: number;
-  rating: number;
-  stock: number;
-  brand: string;
-  category: string;
-  thumbnail: string;
-  price: number;
-  images: string[];
-}
-
 export interface User {
   username: string;
   password: string;
