@@ -3,9 +3,8 @@ import { Order, Product, User } from '../types';
 import { ProductModel } from '../models/productSchema';
 import { OrderModel } from '../models/orderSchema';
 import { UserModel } from '../models/userSchema';
-import { downloadImageAsBinaryStream } from '../helpers/downloadImageAsBinary';
-import { resizeImageStream } from '../helpers/resizeImage';
-import { Transform } from 'stream';
+import { downloadImageAsBinary } from '../helpers/downloadImageAsBinary';
+import { resizeImage } from '../helpers/resizeImage';
 
 @Injectable()
 export class AppService {
@@ -100,7 +99,7 @@ export class AppService {
     }
   }
 
-  async getProductImageStream(id: string): Promise<Transform> {
+  async getProductImage(id: string): Promise<Buffer> {
     try {
       const imageWidth = 180;
       const imageHeight = 180;
@@ -109,8 +108,8 @@ export class AppService {
       if (!product) {
         throw new Error('Product not found');
       }
-      const productImageStream = downloadImageAsBinaryStream(product.imgUrl);
-      const resizedImage = resizeImageStream(imageWidth, imageHeight, productImageStream);
+      const productImage = await downloadImageAsBinary(product.imgUrl);
+      const resizedImage = await resizeImage(imageWidth, imageHeight, productImage);
 
       return resizedImage;
     } catch (err) {
