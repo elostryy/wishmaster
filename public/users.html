@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishmaster — Users</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/shop.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/">Wishmaster</a>
+        <div class="site-header__right">
+          <nav class="site-nav" aria-label="Main">
+            <a class="site-nav__link" href="/">Products</a>
+            <a class="site-nav__link is-active" href="/users">Users</a>
+            <a class="site-nav__link" href="/orders">Orders</a>
+          </nav>
+          <div class="site-user" id="site-user" hidden>
+            <span class="site-user__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.6 0-6.75 1.8-6.75 4.05V20h13.5v-1.7c0-2.25-3.15-4.05-6.75-4.05Z"
+                />
+              </svg>
+            </span>
+            <span class="site-user__type" id="site-user-type">…</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero hero--compact">
+      <h1 class="headline">User registry</h1>
+      <p class="lede">All users returned from <code>GET /users</code>.</p>
+    </div>
+
+    <main>
+      <section class="users-page" aria-label="Users table">
+        <div class="catalog__toolbar">
+          <button type="button" id="add-user-btn" class="btn btn--primary">
+            Create New User
+          </button>
+        </div>
+        <div id="status" class="status" role="status">Loading users…</div>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th scope="col">Avatar</th>
+                <th scope="col">Username</th>
+                <th scope="col">Type</th>
+                <th scope="col">Money spent</th>
+                <th scope="col">ID</th>
+              </tr>
+            </thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="user-modal"
+      class="modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="user-modal-title"
+    >
+      <div class="modal__backdrop" data-close-user-modal></div>
+      <div class="modal__panel">
+        <h2 id="user-modal-title" class="modal__title">Create New User</h2>
+        <form id="user-form" class="modal__form">
+          <label class="field">
+            <span>Username</span>
+            <input name="username" type="text" required placeholder="john_doe" />
+          </label>
+          <label class="field">
+            <span>User Type</span>
+            <select name="type" class="field__control" required>
+              <option value="buyer">buyer</option>
+              <option value="admin">admin</option>
+              <option value="FBI">FBI</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Avatar URL</span>
+            <input
+              name="imgUrl"
+              type="url"
+              required
+              placeholder="https://example.com/avatar.png"
+            />
+          </label>
+          <label class="field">
+            <span>Money Spent</span>
+            <input name="moneySpent" type="number" min="0" step="0.01" value="0" />
+          </label>
+          <p id="user-form-error" class="form-error" hidden></p>
+          <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" data-close-user-modal>Cancel</button>
+            <button type="submit" id="user-ok-btn" class="btn btn--primary">OK</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/header.js"></script>
+    <script src="/users.js"></script>
+  </body>
+</html>

@@ -1,1 +1,28 @@
-# mongodb + service
+services:
+  mongo:
+    image: mongo:6
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build: .
+    ports:
+      - '8080:8080'
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/wishmaster
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

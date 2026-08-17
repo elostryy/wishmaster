@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishmaster — Product</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/shop.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/">Wishmaster</a>
+        <div class="site-header__right">
+          <nav class="site-nav" aria-label="Main">
+            <a class="site-nav__link is-active" href="/">Products</a>
+            <a class="site-nav__link" href="/users">Users</a>
+            <a class="site-nav__link" href="/orders">Orders</a>
+          </nav>
+          <div class="site-user" id="site-user" hidden>
+            <span class="site-user__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.6 0-6.75 1.8-6.75 4.05V20h13.5v-1.7c0-2.25-3.15-4.05-6.75-4.05Z"
+                />
+              </svg>
+            </span>
+            <span class="site-user__type" id="site-user-type">…</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero hero--compact">
+      <a class="back-link" href="/">← Back to products</a>
+    </div>
+
+    <main>
+      <section class="product-page" aria-label="Product details">
+        <div id="status" class="status" role="status">Loading product…</div>
+        <article id="product" class="product-detail" hidden></article>
+      </section>
+    </main>
+
+    <script src="/header.js"></script>
+    <script src="/product.js"></script>
+  </body>
+</html>

@@ -30,6 +30,7 @@ export interface User {
 }
 
 export interface Order {
+  id: string;
   deliveryLocation: string;
   status: OrderStatus;
   price: number;

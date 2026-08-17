@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wishmaster — Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/shop.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/">Wishmaster</a>
+        <div class="site-header__right">
+          <nav class="site-nav" aria-label="Main">
+            <a class="site-nav__link" href="/">Products</a>
+            <a class="site-nav__link" href="/users">Users</a>
+            <a class="site-nav__link is-active" href="/orders">Orders</a>
+          </nav>
+          <div class="site-user" id="site-user" hidden>
+            <span class="site-user__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path
+                  d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2.25c-3.6 0-6.75 1.8-6.75 4.05V20h13.5v-1.7c0-2.25-3.15-4.05-6.75-4.05Z"
+                />
+              </svg>
+            </span>
+            <span class="site-user__type" id="site-user-type">…</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero hero--compact">
+      <h1 class="headline">Orders desk</h1>
+      <p class="lede">All orders returned from <code>GET /orders</code>.</p>
+    </div>
+
+    <main>
+      <section class="orders-page" aria-label="Orders table">
+        <div class="catalog__toolbar">
+          <button type="button" id="add-order-btn" class="btn btn--primary">
+            Add New Order
+          </button>
+        </div>
+        <div id="status" class="status" role="status">Loading orders…</div>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">User</th>
+                <th scope="col">Products</th>
+                <th scope="col">Delivery</th>
+                <th scope="col">Price</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="order-modal"
+      class="modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-modal-title"
+    >
+      <div class="modal__backdrop" data-close-order-modal></div>
+      <div class="modal__panel">
+        <h2 id="order-modal-title" class="modal__title">Add New Order</h2>
+        <form id="order-form" class="modal__form">
+          <label class="field">
+            <span>User</span>
+            <select name="userId" class="field__control" required id="order-user-select"></select>
+          </label>
+          <label class="field">
+            <span>Products</span>
+            <select
+              name="products"
+              class="field__control"
+              required
+              multiple
+              id="order-products-select"
+            ></select>
+          </label>
+          <label class="field">
+            <span>Delivery Location</span>
+            <input
+              name="deliveryLocation"
+              type="text"
+              required
+              placeholder="Minsk, Belarus"
+            />
+          </label>
+          <label class="field">
+            <span>Price</span>
+            <input name="price" type="number" min="0" step="0.01" value="0" required />
+          </label>
+          <p class="form-hint">Hold Ctrl/Cmd to select multiple products.</p>
+          <p id="order-form-error" class="form-error" hidden></p>
+          <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" data-close-order-modal>Cancel</button>
+            <button type="submit" id="order-ok-btn" class="btn btn--primary">OK</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/header.js"></script>
+    <script src="/orders.js"></script>
+  </body>
+</html>
